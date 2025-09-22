@@ -2,86 +2,99 @@
 from Data_breakdown import get_data_arrays
 import matplotlib.pyplot as plt
 
-data = get_data_arrays('NVDA_daily_data.csv')
-dates = data['raw_data']['dates']
-close_prices = data['numpy_arrays']['close_prices']
-price_and_trend = []
-trend_list = []
-con_streak_up = []
-con_streak_down = []
-value1 = 0.0
-value2 = 0.0
-stored_index = 0
-trend_count = 0
-# i change this to use an integer cos it compares faster in runtime than comparing string
-# 0 means down 2 means up and 1 means its gonna start a new streak
-current_trend = 1
-
-
-def up_and_down_trend_cal(dates, close_prices):
-
+def up_and_down_trend_cal(close_prices):
+    #Current_trend 1 means up and 2 means down 0 means no difference in price
+    trend_list= []
+    con_streak_up = []
+    con_streak_down = []
+    current_value = 0.0
+    next_value = 0.0
+    trend_count = 0
+    #Current_trend 1 means up and 2 means down 0 means it's a new trend because a streak is lost
+    current_trend = 0
     for i in range(len(close_prices)):
-        value1 = i
-        stored_index += 1
-        if stored_index == 2:
-            value2 = i
-            match value1:
-                # Starting new streak
-                case v1 if (v1 < value2) and (current_trend == 1):
-                    trend_list.append("up")
-                    current_trend = 2
-                    trend_count += 1
-                case v1 if (v1 > value2) and (current_trend == 1):
-                    trend_list.append("down")
-                    current_trend = 0
-                    trend_count += 1
-                # Checking if it's a streak
-                case v1 if (v1 < value2) and (current_trend == 2):
-                    trend_list.append("up")
-                    current_trend = 2
-                    trend_count += 1
-                case v1 if (v1 > value2) and (current_trend == 0):
-                    trend_list.append("down")
-                    current_trend = 0
-                    trend_count += 1
-                # Checking if streak is lost
-                case v1 if (v1 < value2) and (current_trend == 0):
-                    trend_list.append("down")
-                    current_trend = 1
-                    con_streak_down.append(trend_count)
-                    trend_count = 0
-                case v1 if (v1 > value2) and (current_trend == 2):
-                    trend_list.append("up")
-                    current_trend = 1
-                    con_streak_up.append(trend_count)
-                    trend_count = 0
-            # what is this duplicate
-            value1 = 1
-            value1 = value2
-    price_and_trend = list(zip(trend_list, close_prices))
-    return (price_and_trend)
-    # this code isnt being run btw
-    print("Total number of upward days is %i \n," % trend_list.count("up") +
-          "Total number of downward days is %i \n," % trend_list.count("down") +
-          "Longest upward streak is %i \n" % max(con_streak_up) +
-          "Longest downward streak is %i \n" % max(con_streak_down))
+        next_value =close_prices[i]
+        # print("One "+str(current_value)+" Two "+str(next_value)+" Current trend "+ current_trend)
+        # print(trend_count)
+        #Compares current price and the next price and decides when a streak is starting,ending,continuing or no difference in price
+        match current_value:
+            #Starting new streak if current trend is 0
+            case c1 if (c1<next_value) and (current_trend == 0):
+                trend_list.append(1)
+                current_trend=1
+                trend_count+=1
+            case c1 if (c1>next_value) and (current_trend == 0):
+                trend_list.append(2)
+                current_trend=2
+                trend_count+=1
+            #Checking if it's on a streak based on current_trend
+            case c1 if (c1<next_value) and (current_trend == 1):
+                trend_list.append(1)
+                current_trend=1
+                trend_count+=1
+            case c1 if (c1>next_value) and (current_trend == 2):
+                trend_list.append(2)
+                current_trend=2
+                trend_count+=1
+            #Checking if streak is lost or last in the list
+            case c1 if (c1<next_value) and (current_trend == 2) or (i == len(close_prices)):
+                trend_list.append(1)
+                current_trend=0
+                con_streak_down.append(trend_count)
+                trend_count=0
+            case c1 if (c1>next_value) and (current_trend == 1) or (i == len(close_prices)):
+                trend_list.append(2)
+                current_trend=0
+                con_streak_up.append(trend_count)
+                trend_count=0
+            #If The price stayed the same
+            case c1 if (c1==next_value) and (current_trend == 1):
+                trend_list.append(0)
+                current_trend=0
+                con_streak_up.append(trend_count)
+                trend_count=0
+            case c1 if (c1==next_value) and (current_trend == 2):
+                trend_list.append(0)
+                current_trend=0
+                con_streak_down.append(trend_count)
+                trend_count=0
+        #assigns the current price so it can be compared to next_value when it loops again
+        current_value = next_value
 
+    #gives an error if con_streaks is empty, i made it check if it is empty,might make this better.
+    if not con_streak_up:
+        print("Total number of upward days is %i \n" % trend_list.count(1)+
+            "Total number of downward days is %i \n" % trend_list.count(2)+
+            "Longest upward streak is %i \n" % 0+
+            "Longest downward streak is %i \n" % max(con_streak_down))
+    elif not con_streak_down:
+                print("Total number of upward days is %i \n" % trend_list.count(1)+
+            "Total number of downward days is %i \n" % trend_list.count(2)+
+            "Longest upward streak is %i \n" % max(con_streak_up)+
+            "Longest downward streak is %i \n" % 0)
+    else:
+        print("Total number of upward days is %i \n" % trend_list.count(1)+
+            "Total number of downward days is %i \n" % trend_list.count(2)+
+            "Longest upward streak is %i \n" % max(con_streak_up)+
+            "Longest downward streak is %i \n" % max(con_streak_down))
+    return trend_list
+    
 
-def plotgraph(trend_list, price_and_trend):
-
-    plt.plot(range(len(trend_list, price_and_trend)))
-    # Set x-Axis Tick Labels to as the tuple
-    plt.yticks(range(len(price_and_trend)))
-    # Add Labels and Title
+def plotgraph(dates,trend_list,close_prices):
+    #plot price based on increase or decrease in price
+    #0 means no change 1 means increase 2 means decrease
+    #gray for no change blue for increase red for decrease
+    for i in range(len(trend_list)):
+        if trend_list[i]==1:
+            plt.plot(dates[i-1:i+1],close_prices[i-1:i+1],label='Price',color="blue",linewidth=2)
+        elif trend_list[i]==2:
+            plt.plot(dates[i-1:i+1],close_prices[i-1:i+1],label='Price',color="red",linewidth=2)
+        elif trend_list[i]==0:
+            plt.plot(dates[i-1:i+1],close_prices[i-1:i+1],label='Price',color="gray",linewidth=2)
+    #labels the x,y and title of the graph
     plt.xlabel("Dates")
     plt.ylabel("Closing prices")
     plt.title("Up and Down Trend")
-    # Plot Graph
-    plt.tight_layout()
+
+    #Shows Graph
     plt.show()
-
-
-if __name__ == "__main__":
-    # youre not passing in the values btw
-    up_and_down_trend_cal()
-    plotgraph()
