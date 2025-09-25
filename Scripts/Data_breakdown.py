@@ -6,8 +6,7 @@ import numpy as np
 DATASETS_FOLDER = '../Datasets'
 
 #Configuration constants
-REQUIRED_COLUMNS = ['Date', 'Open', 'High',
-                    'Low', 'Close', 'Adj Close', 'Volume']
+REQUIRED_COLUMNS = ['Date', 'Open', 'High','Low', 'Close', 'Adj Close', 'Volume']
 
 #Argument is the user input of the CSV file in the Datasets folder
 #The function converts the csv into arrays
@@ -118,10 +117,7 @@ def get_data_arrays(filename):
     return {
         'raw_data': data['raw_data'],
         'numpy_arrays': data['numpy_arrays'],
-        'summary': {
-            'total_records': len(data['raw_data']['dates']),
-            'date_range': (data['raw_data']['dates'][0], data['raw_data']['dates'][-1]),
-            'columns': list(data['raw_data'].keys())
+        'summary': {'total_records': len(data['raw_data']['dates']),'date_range': (data['raw_data']['dates'][0], data['raw_data']['dates'][-1]),'columns': list(data['raw_data'].keys())
         }
     }
 
@@ -154,4 +150,4 @@ if __name__ == "__main__":
         try:
             data_arrays = get_data_arrays(filename)
         except Exception as e:
-            pass  #Silent error handling for streamlit integration
+            pass 

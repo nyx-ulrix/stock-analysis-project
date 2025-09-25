@@ -10,8 +10,7 @@ def get_available_csv_files():
     # Get all CSV files from the Datasets folder.
     try:
         # gets the every csv fromt he datasets folder
-        csv_files = [f for f in os.listdir(
-            '../Datasets') if f.endswith('.csv')]
+        csv_files = [f for f in os.listdir('../Datasets') if f.endswith('.csv')]
         return csv_files
     except FileNotFoundError:
         return []
@@ -23,11 +22,9 @@ def display_csv_selection():
 
     if not csv_files:
         print("No CSV files found in the Datasets folder.")
-        print("Please add CSV files to the Datasets folder to continue.")
         return None
 
-    print("\nAvailable CSV files:")
-    print("=" * 50)
+    print("\nAvailable CSV files:\n")
     for i, file in enumerate(csv_files, 1):
         print(f"{i}. {file}")
 
@@ -47,8 +44,7 @@ def display_csv_selection():
 
 def display_analysis_menu():
     # Display analysis options and get user selection.
-    print("\nAnalysis Options:")
-    print("=" * 30)
+    print("\nAnalysis Options:\n")
     print("1. Daily Returns Analysis")
     print("2. Simple Moving Average (SMA) Analysis")
     print("3. Buy/Sell Algorithm")
@@ -68,8 +64,7 @@ def display_analysis_menu():
 def run_analysis(choice, data):
     # Run the selected analysis and display results.
     print(f"\n{'='*60}")
-    print(
-        f"RUNNING ANALYSIS: {['Daily Returns', 'SMA', 'Buy/Sell', 'Upward/Downward Runs'][choice-1]}")
+    print(f"RUNNING ANALYSIS: {['Daily Returns', 'SMA', 'Buy/Sell', 'Upward/Downward Runs'][choice-1]}")
     print(f"{'='*60}")
 
     if choice == 1:

@@ -4,9 +4,6 @@
 # - Can buy and sell on the same day
 # - Multiple transactions allowed
 
-import numpy as np
-
-
 class StockTradingAlgorithm:
 
     # defines a constructor to store the trading information
