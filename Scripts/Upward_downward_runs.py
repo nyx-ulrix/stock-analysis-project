@@ -1,5 +1,4 @@
 # Upward & downward runs detection (with price and runs highlighted on a graph)
-from Data_breakdown import get_data_arrays
 import matplotlib.pyplot as plt
 
 def up_and_down_trend_cal(close_prices):
