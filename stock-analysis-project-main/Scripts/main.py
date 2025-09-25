@@ -78,7 +78,16 @@ def run_analysis(choice, data):
 
     elif choice == 2:
         # Call SMA script directly
-        SMA.analyze_sma(data)
+        while True:
+            try:
+                sma_period = int(input("Enter SMA period: "))
+                if sma_period > 0:
+                    break
+                else:
+                    print("Please enter a positive integer.")
+            except ValueError:
+                print("Invalid input. Please enter a positive integer.")
+        SMA.analyze_sma(data, sma_period)
 
     elif choice == 3:
         # Call Buy/Sell script directly

@@ -2,7 +2,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-def analyze_sma(data, sma_period=5):
+def analyze_sma(data, sma_period):
     # Extract dates and closing prices
     dates = data['raw_data']['dates']
     close_prices = pd.Series(data['numpy_arrays']['close_prices'], index=pd.to_datetime(dates))
