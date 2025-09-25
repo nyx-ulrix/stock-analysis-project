@@ -1,2 +1,3 @@
 .vs/
 ./scripts/__pycache__/
+git commit -m "Remove __pycache__ from repository"
