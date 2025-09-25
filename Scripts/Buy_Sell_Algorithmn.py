@@ -153,5 +153,4 @@ def print_trading_summary(results):
     print(f"{'-'*80}")
 
     for i, trade in enumerate(results['trades'], 1):
-        print(f"{i:<6} {trade['buy_day']:<8} {trade['sell_day']:<9} {trade['buy_date']:<12} {trade['sell_date']:<12} "
-              f"${trade['buy_price']:<9.2f} ${trade['sell_price']:<10.2f} {trade['shares']:<8,} ${trade['profit']:<11,.2f}")
+        print(f"{i:<6} {trade['buy_day']:<8} {trade['sell_day']:<9} {trade['buy_date']:<12} {trade['sell_date']:<12} ")
