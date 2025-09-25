@@ -1,5 +1,5 @@
 import os
-from Data_breakdown import get_data_arrays
+from Data_breakdown import get_data_tuples
 import Buy_Sell_Algorithmn
 import Daily_returns
 import SMA
@@ -10,7 +10,8 @@ def get_available_csv_files():
     # Get all CSV files from the Datasets folder.
     try:
         # gets the every csv fromt he datasets folder
-        csv_files = [f for f in os.listdir('../Datasets') if f.endswith('.csv')]
+        csv_files = [f for f in os.listdir(
+            '../Datasets') if f.endswith('.csv')]
         return csv_files
     except FileNotFoundError:
         return []
@@ -64,7 +65,8 @@ def display_analysis_menu():
 def run_analysis(choice, data):
     # Run the selected analysis and display results.
     print(f"\n{'='*60}")
-    print(f"RUNNING ANALYSIS: {['Daily Returns', 'SMA', 'Buy/Sell', 'Upward/Downward Runs'][choice-1]}")
+    print(
+        f"RUNNING ANALYSIS: {['Daily Returns', 'SMA', 'Buy/Sell', 'Upward/Downward Runs'][choice-1]}")
     print(f"{'='*60}")
 
     if choice == 1:
@@ -81,15 +83,15 @@ def run_analysis(choice, data):
 
     elif choice == 4:
         # Call Upward/Downward Runs functions directly
-        dates = data['raw_data']['dates']
-        close_prices = data['numpy_arrays']['close_prices']
+        dates = data['current_stock_data']['dates']
+        close_prices = data['current_stock_data']['close_prices']
 
         # Call the trend calculation function
         trend_list = Upward_downward_runs.up_and_down_trend_cal(
             close_prices)
 
         # Call the plotting function
-        Upward_downward_runs.plotgraph(dates, trend_list ,close_prices)
+        Upward_downward_runs.plotgraph(dates, trend_list, close_prices)
 
 
 def main():
@@ -104,7 +106,8 @@ def main():
 
     # Load data
     print(f"\nLoading data from {selected_file}...")
-    data = get_data_arrays(selected_file)
+    # uses get_data_tuples to load the stock data
+    data = get_data_tuples(selected_file)
     print(
         f"Data loaded successfully ({data['summary']['total_records']} records)")
     print(

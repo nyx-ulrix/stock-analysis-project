@@ -19,7 +19,7 @@ class StockTradingAlgorithm:
         self.current_shares = 0
         self.current_investment = 0.0
 
-    # arguments are the an array with teh stock prices and corresponding prices
+    # arguments are the stock prices and corresponding dates
     def calculate_max_profit(self, prices, dates=None):
 
         if dates is None:
@@ -113,8 +113,8 @@ class StockTradingAlgorithm:
 def run_trading_algorithm(data):
     # Run the trading algorithm and print results.
     # Use pre-processed data instead of reloading
-    prices = data['numpy_arrays']['close_prices']
-    dates = data['raw_data']['dates']
+    prices = data['current_stock_data']['close_prices']
+    dates = data['current_stock_data']['dates']
 
     # Create trading algorithm instance
     algorithm = StockTradingAlgorithm(init_capital=1000)
@@ -130,7 +130,7 @@ def run_trading_algorithm(data):
 
 
 def print_trading_summary(results):
-    #Print a detailed trading summary to console.
+    # Print a detailed trading summary to console.
     if not results or not results.get("trades"):
         print("No trading data available.")
         return
