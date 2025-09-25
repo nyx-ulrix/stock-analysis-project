@@ -1,21 +1,40 @@
 # Daily Returns Analysis - Calculate and analyze daily stock returns
-#install numpy
-import numpy as np
-
-DATASETS_FOLDER = '../Datasets'
 
 
 def analyze_daily_returns(data):
-    #find the all close prices from the data dictionary
-    close_prices = data['numpy_arrays']['close_prices']
+    # Find all close prices from the current stock data dictionary
+    close_prices = data['current_stock_data']['close_prices']
+
     # Calculate daily returns as percentage change
-    daily_returns = np.diff(1,0,close_prices) / close_prices[:-1] * 100 # np.diff calculates the difference between consecutive elements in an array divided by the previous day's close price to get percentage change
+    # Calculate the difference between consecutive elements in the tuple divided by the previous day's close price to get percentage change
+    daily_returns = []
+    for i in range(1, len(close_prices)):
+        daily_return = (
+            (close_prices[i] - close_prices[i-1]) / close_prices[i-1]) * 100
+        daily_returns.append(daily_return)
     # Print summary statistics
     print(f"Daily Returns Analysis:")
-    print(f"Mean Daily Return: {np.mean(daily_returns):.2f}%")
-    print(f"Median Daily Return: {np.median(daily_returns):.2f}%")
-    print(f"Standard Deviation of Daily Returns: {np.std(daily_returns):.2f}%")
-    print(f"Maximum Daily Return: {np.max(daily_returns):.2f}%")
-    print(f"Minimum Daily Return: {np.min(daily_returns):.2f}%")
-    print(list(daily_returns[1:5]))
+
+    # Calculate mean
+    mean_return = sum(daily_returns) / len(daily_returns)
+    print(f"Mean Daily Return: {mean_return:.2f}%")
+
+    # Calculate median
+    sorted_returns = sorted(daily_returns)
+    n = len(sorted_returns)
+    if n % 2 == 0:
+        median = (sorted_returns[n//2 - 1] + sorted_returns[n//2]) / 2
+    else:
+        median = sorted_returns[n//2]
+    print(f"Median Daily Return: {median:.2f}%")
+
+    # Calculate standard deviation
+    variance = sum([(x - mean_return)**2 for x in daily_returns]
+                   ) / len(daily_returns)
+    std_dev = variance**0.5
+    print(f"Standard Deviation of Daily Returns: {std_dev:.2f}%")
+
+    print(f"Maximum Daily Return: {max(daily_returns):.2f}%")
+    print(f"Minimum Daily Return: {min(daily_returns):.2f}%")
+    print(f"First 5 daily returns: {daily_returns[:5]}")
     return daily_returns
