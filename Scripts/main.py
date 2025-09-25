@@ -90,12 +90,11 @@ def run_analysis(choice, data):
         close_prices = data['numpy_arrays']['close_prices']
 
         # Call the trend calculation function
-        Upward_downward_runs.up_and_down_trend_cal(
+        trend_list = Upward_downward_runs.up_and_down_trend_cal(
             close_prices)
 
         # Call the plotting function
-        Upward_downward_runs.plotgraph(
-            Upward_downward_runs.trend_list, dates ,close_prices)
+        Upward_downward_runs.plotgraph(dates, trend_list ,close_prices)
 
 
 def main():
