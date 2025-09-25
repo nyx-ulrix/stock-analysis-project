@@ -1,5 +1,5 @@
 # Daily Returns Analysis - Calculate and analyze daily stock returns
-
+#install numpy
 import numpy as np
 
 DATASETS_FOLDER = '../Datasets'
