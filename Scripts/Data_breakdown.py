@@ -5,8 +5,7 @@ import os
 DATASETS_FOLDER = '../Datasets'
 
 # Configuration constants
-REQUIRED_COLUMNS = ['Date', 'Open', 'High',
-                    'Low', 'Close', 'Adj Close', 'Volume']
+REQUIRED_COLUMNS = ['Date', 'Open', 'High','Low', 'Close', 'Adj Close', 'Volume']
 
 # Argument is the user input of the CSV file in the Datasets folder
 # The function converts the CSV into tuples
