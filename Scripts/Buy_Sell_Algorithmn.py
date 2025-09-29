@@ -106,29 +106,6 @@ class StockTradingAlgorithm:
             "trades": self.trades
         }
 
-# argument is the dictionary with the stock information
-# Run the trading with provided data in main.py
-
-
-def run_trading_algorithm(data):
-    # Run the trading algorithm and print results.
-    # Use pre-processed data instead of reloading
-    prices = data['current_stock_data']['close_prices']
-    dates = data['current_stock_data']['dates']
-
-    # Create trading algorithm instance
-    algorithm = StockTradingAlgorithm(init_capital=1000)
-
-    # stores the output from the calculate_max_profit code into a dictionary
-    results = algorithm.calculate_max_profit(prices, dates)
-
-    # Add initial capital to results for display
-    results['initial_capital'] = algorithm.init_capital
-
-    # Print the results directly
-    print_trading_summary(results)
-
-
 def print_trading_summary(results):
     # Print a detailed trading summary to console.
     if not results or not results.get("trades"):
@@ -154,3 +131,25 @@ def print_trading_summary(results):
 
     for i, trade in enumerate(results['trades'], 1):
         print(f"{i:<6} {trade['buy_day']:<8} {trade['sell_day']:<9} {trade['buy_date']:<12} {trade['sell_date']:<12} ")
+
+
+# argument is the dictionary with the stock information
+# Run the trading with provided data in main.py
+
+def run_trading_algorithm(data):
+    # Run the trading algorithm and print results.
+    # Use pre-processed data instead of reloading
+    prices = data['current_stock_data']['close_prices']
+    dates = data['current_stock_data']['dates']
+
+    # Create trading algorithm instance
+    algorithm = StockTradingAlgorithm(init_capital=1000)
+
+    # stores the output from the calculate_max_profit code into a dictionary
+    results = algorithm.calculate_max_profit(prices, dates)
+
+    # Add initial capital to results for display
+    results['initial_capital'] = algorithm.init_capital
+
+    # Print the results directly
+    print_trading_summary(results)
