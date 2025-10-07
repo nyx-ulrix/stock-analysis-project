@@ -9,9 +9,7 @@ import Upward_downward_runs
 def get_available_csv_files():
     # Get all CSV files from the Datasets folder.
     try:
-        # gets the every csv fromt he datasets folder
-        csv_files = [f for f in os.listdir(
-            '../Datasets') if f.endswith('.csv')]
+        csv_files = [f for f in os.listdir('../Datasets') if f.endswith('.csv')]
         return csv_files
     except FileNotFoundError:
         return []
@@ -37,8 +35,7 @@ def display_csv_selection():
                 print(f"Selected: {selected_file}")
                 return selected_file
             else:
-                print(
-                    f"invalid input please enter a number between 1 and {len(csv_files)}")
+                print(f"invalid input please enter a number between 1 and {len(csv_files)}")
         except ValueError:
             print("invalid input")
 
@@ -48,7 +45,7 @@ def display_analysis_menu():
     print("\nAnalysis Options:\n")
     print("1. Daily Returns Analysis")
     print("2. Simple Moving Average (SMA) Analysis")
-    print("3. Buy/Sell Algorithm")
+    print("3. Max Profit Calculation")
     print("4. Upward/Downward Runs Analysis")
 
     while True:
@@ -96,8 +93,7 @@ def run_analysis(choice, stock_info_dict):
         close_prices = stock_info_dict['close_prices']
 
         # Call the trend calculation function
-        trend_list = Upward_downward_runs.up_and_down_trend_cal(
-            close_prices)
+        trend_list = Upward_downward_runs.up_and_down_trend_cal(close_prices)
 
         # Call the plotting function
         Upward_downward_runs.plotgraph(dates, trend_list, close_prices)
@@ -115,7 +111,6 @@ def main():
 
     # Load data
     print(f"\nLoading data from {selected_file}...")
-    # uses get_data_tuples to load the stock data
     stock_info_dict = get_data_tuples(selected_file)
     print(
         f"Date Range: {stock_info_dict['dates'][0]} to {stock_info_dict['dates'][-1]}")

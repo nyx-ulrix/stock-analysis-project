@@ -11,7 +11,7 @@ REQUIRED_COLUMNS = ['Date', 'Open', 'High','Low', 'Close', 'Adj Close', 'Volume'
 # The function converts the CSV into tuples
 
 
-def load_stock_data(filename):
+def get_data_tuples(filename):
     # error handling
     #     FileNotFoundError:if the user inputs a file name that doesnt exist
     #     KeyError if the CSV file doesn't have the required data
@@ -81,45 +81,3 @@ def load_stock_data(filename):
         'adj_close_prices': adj_close_prices,
         'volumes': volumes
     }
-
-
-# argument is the user input of the CSV file in the Datasets folder
-# returns the data in a dictionary format so that the user can access it easily
-def get_data_tuples(filename):
-
-    # Load data using the load_stock_data function
-    data = load_stock_data(filename)
-
-    # Return the flat timeseries dictionary directly
-    return data
-
-# prompts userinput to ask for which csv dataset to use
-
-
-def get_user_filename():
-
-    # Get available CSV files
-    try:
-        csv_files = [f for f in os.listdir(
-            DATASETS_FOLDER) if f.endswith('.csv')]
-    except FileNotFoundError:
-        csv_files = []
-
-    # Return first available CSV file if any exist
-    if csv_files:
-        return csv_files[0]
-    else:
-        return None
-
-
-# Main execution - Interactive mode
-if __name__ == "__main__":
-    # Get user input (includes file display)
-    filename = get_user_filename()
-
-    # Load and display data if valid filename provided
-    if filename:
-        try:
-            data_tuples = get_data_tuples(filename)
-        except Exception as e:
-            pass
