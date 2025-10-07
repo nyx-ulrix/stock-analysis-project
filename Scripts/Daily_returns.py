@@ -1,9 +1,9 @@
 # Daily Returns Analysis - Calculate and analyze daily stock returns
 
 
-def analyze_daily_returns(data):
+def analyze_daily_returns(stock_info_dict):
     # Find all close prices from the current stock data dictionary
-    close_prices = data['current_stock_data']['close_prices']
+    close_prices = stock_info_dict['close_prices']
 
     # Calculate daily returns as percentage change
     # Calculate the difference between consecutive elements in the tuple divided by the previous day's close price to get percentage change

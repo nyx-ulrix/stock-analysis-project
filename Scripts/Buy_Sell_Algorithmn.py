@@ -130,17 +130,22 @@ def print_trading_summary(results):
     print(f"{'-'*80}")
 
     for i, trade in enumerate(results['trades'], 1):
-        print(f"{i:<6} {trade['buy_day']:<8} {trade['sell_day']:<9} {trade['buy_date']:<12} {trade['sell_date']:<12} ")
+        print(
+            f"{i:<6} {trade['buy_day']:<8} {trade['sell_day']:<9} "
+            f"{trade['buy_date']:<12} {trade['sell_date']:<12} "
+            f"{trade['buy_price']:<10.2f} {trade['sell_price']:<11.2f} "
+            f"{trade['shares']:<8} {trade['profit']:<12.2f}"
+        )
 
 
 # argument is the dictionary with the stock information
 # Run the trading with provided data in main.py
 
-def run_trading_algorithm(data):
+def run_trading_algorithm(stock_info_dict):
     # Run the trading algorithm and print results.
     # Use pre-processed data instead of reloading
-    prices = data['current_stock_data']['close_prices']
-    dates = data['current_stock_data']['dates']
+    prices = stock_info_dict['close_prices']
+    dates = stock_info_dict['dates']
 
     # Create trading algorithm instance
     algorithm = StockTradingAlgorithm(init_capital=1000)

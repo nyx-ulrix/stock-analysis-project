@@ -62,7 +62,7 @@ def display_analysis_menu():
             print("invalid input")
 
 
-def run_analysis(choice, data):
+def run_analysis(choice, stock_info_dict):
     # Run the selected analysis and display results.
     print(f"\n{'='*60}")
     print(
@@ -71,7 +71,7 @@ def run_analysis(choice, data):
 
     if choice == 1:
         # Call Daily Returns script directly
-        Daily_returns.analyze_daily_returns(data)
+        Daily_returns.analyze_daily_returns(stock_info_dict)
 
     elif choice == 2:
         # Call SMA script directly
@@ -84,16 +84,16 @@ def run_analysis(choice, data):
                     print("Please enter a positive integer.")
             except ValueError:
                 print("Invalid input. Please enter a positive integer.")
-        SMA.analyze_sma(data, sma_period)
+        SMA.analyze_sma(stock_info_dict, sma_period)
 
     elif choice == 3:
         # Call Buy/Sell script directly
-        Buy_Sell_Algorithmn.run_trading_algorithm(data)
+        Buy_Sell_Algorithmn.run_trading_algorithm(stock_info_dict)
 
     elif choice == 4:
         # Call Upward/Downward Runs functions directly
-        dates = data['current_stock_data']['dates']
-        close_prices = data['current_stock_data']['close_prices']
+        dates = stock_info_dict['dates']
+        close_prices = stock_info_dict['close_prices']
 
         # Call the trend calculation function
         trend_list = Upward_downward_runs.up_and_down_trend_cal(
@@ -116,16 +116,14 @@ def main():
     # Load data
     print(f"\nLoading data from {selected_file}...")
     # uses get_data_tuples to load the stock data
-    data = get_data_tuples(selected_file)
+    stock_info_dict = get_data_tuples(selected_file)
     print(
-        f"Data loaded successfully ({data['summary']['total_records']} records)")
-    print(
-        f"Date Range: {data['summary']['date_range'][0]} to {data['summary']['date_range'][1]}")
+        f"Date Range: {stock_info_dict['dates'][0]} to {stock_info_dict['dates'][-1]}")
 
     # Main analysis loop
     while True:
         choice = display_analysis_menu()
-        run_analysis(choice, data)
+        run_analysis(choice, stock_info_dict)
 
         # Ask if user wants to continue
         print(f"\n{'='*60}")

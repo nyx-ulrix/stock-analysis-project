@@ -73,15 +73,13 @@ def load_stock_data(filename):
 
     # Return data organized in a dictionary with tuples
     return {
-        'current_stock_data': {
-            'dates': dates,
-            'open_prices': open_prices,
-            'high_prices': high_prices,
-            'low_prices': low_prices,
-            'close_prices': close_prices,
-            'adj_close_prices': adj_close_prices,
-            'volumes': volumes
-        }
+        'dates': dates,
+        'open_prices': open_prices,
+        'high_prices': high_prices,
+        'low_prices': low_prices,
+        'close_prices': close_prices,
+        'adj_close_prices': adj_close_prices,
+        'volumes': volumes
     }
 
 
@@ -92,15 +90,8 @@ def get_data_tuples(filename):
     # Load data using the load_stock_data function
     data = load_stock_data(filename)
 
-    # Return as dictionary for key-based access
-    return {
-        'current_stock_data': data['current_stock_data'],
-        'summary': {
-            'total_records': len(data['current_stock_data']['dates']),
-            'date_range': (data['current_stock_data']['dates'][0], data['current_stock_data']['dates'][-1]),
-            'columns': list(data['current_stock_data'].keys())
-        }
-    }
+    # Return the flat timeseries dictionary directly
+    return data
 
 # prompts userinput to ask for which csv dataset to use
 

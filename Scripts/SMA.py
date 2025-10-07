@@ -2,10 +2,10 @@
 import matplotlib.pyplot as plt
 
 
-def analyze_sma(data, sma_period):
+def analyze_sma(stock_info_dict, sma_period):
     # Extract the dates and closing prices from the current stock data
-    dates = data['current_stock_data']['dates']
-    close_prices = data['current_stock_data']['close_prices']
+    dates = stock_info_dict['dates']
+    close_prices = stock_info_dict['close_prices']
 
     # Calculate daily returns as the percentage change in closing price from the previous day
     daily_returns = []
