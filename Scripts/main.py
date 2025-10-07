@@ -1,3 +1,19 @@
+"""
+Console entrypoint for the Stock Analysis Toolkit.
+
+How to run:
+- Ensure your CSV files are in the `Datasets` folder (one level up from `Scripts`).
+- From the `Scripts` directory, run the application:
+    Windows PowerShell:
+        python .\main.py
+
+What it does:
+- Lists available CSV files in `Datasets` and lets you select one
+- Loads the file and shows the date range
+- Lets you choose an analysis:
+  1) Daily Returns, 2) SMA, 3) Max Profit Calculation, 4) Up/Down Runs
+"""
+
 import os
 from Data_breakdown import get_data_tuples
 import Buy_Sell_Algorithmn
@@ -7,16 +23,23 @@ import Upward_downward_runs
 
 
 def get_available_csv_files():
-    # Get all CSV files from the Datasets folder.
+    """Return a list of `.csv` filenames found in the `../Datasets` folder.
+    Returns:
+        list[str]: Filenames (no paths) for CSVs discovered. Empty if folder is missing.
+    """
     try:
-        csv_files = [f for f in os.listdir('../Datasets') if f.endswith('.csv')]
+        csv_files = [f for f in os.listdir(
+            '../Datasets') if f.endswith('.csv')]
         return csv_files
     except FileNotFoundError:
         return []
 
 
 def display_csv_selection():
-    # Display available CSV files and get user selection.
+    """Print available CSVs and prompt the user to select one.
+    Returns:
+        str | None: The selected filename, or None if no CSVs found.
+    """
     csv_files = get_available_csv_files()
 
     if not csv_files:
@@ -35,17 +58,18 @@ def display_csv_selection():
                 print(f"Selected: {selected_file}")
                 return selected_file
             else:
-                print(f"invalid input please enter a number between 1 and {len(csv_files)}")
+                print(
+                    f"invalid input please enter a number between 1 and {len(csv_files)}")
         except ValueError:
             print("invalid input")
 
 
 def display_analysis_menu():
-    # Display analysis options and get user selection.
+    """Show analysis menu and return a validated user choice (1-4)."""
     print("\nAnalysis Options:\n")
     print("1. Daily Returns Analysis")
     print("2. Simple Moving Average (SMA) Analysis")
-    print("3. Max Profit Calculation")
+    print("3. Max Profit calculation")
     print("4. Upward/Downward Runs Analysis")
 
     while True:
@@ -60,7 +84,12 @@ def display_analysis_menu():
 
 
 def run_analysis(choice, stock_info_dict):
-    # Run the selected analysis and display results.
+    """runs the script for the corresponding function to the users selection
+
+    Args:
+        choice (int): Menu selection 1-4.
+        stock_info_dict (dict): Parsed OHLCV data returned by `get_data_tuples`.
+    """
     print(f"\n{'='*60}")
     print(
         f"RUNNING ANALYSIS: {['Daily Returns', 'SMA', 'Buy/Sell', 'Upward/Downward Runs'][choice-1]}")
@@ -100,7 +129,7 @@ def run_analysis(choice, stock_info_dict):
 
 
 def main():
-    # Main console application.
+    """Main console workflow: select dataset, run analyses, and loop until exit."""
     print("Stock Analysis Console Application")
     print("=" * 50)
 

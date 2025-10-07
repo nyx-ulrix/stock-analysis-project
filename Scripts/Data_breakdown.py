@@ -1,3 +1,14 @@
+"""
+Data loading utilities for the Stock Analysis Toolkit.
+
+This module reads a user-selected CSV from the `Datasets` folder and
+returns structured OHLCV data as tuples for downstream analyses.
+
+CSV requirements:
+- Must contain columns: Date, Open, High, Low, Close, Adj Close, Volume
+- File should be placed in `../Datasets` relative to this module
+"""
+
 import csv
 import os
 
@@ -12,9 +23,25 @@ REQUIRED_COLUMNS = ['Date', 'Open', 'High','Low', 'Close', 'Adj Close', 'Volume'
 
 
 def get_data_tuples(filename):
-    # error handling
-    #     FileNotFoundError:if the user inputs a file name that doesnt exist
-    #     KeyError if the CSV file doesn't have the required data
+    """Load OHLCV data from a CSV in `Datasets` and return typed tuples.
+
+    Args:
+        filename (str): CSV filename located under `../Datasets`.
+
+    Raises:
+        FileNotFoundError: If the CSV file does not exist in `Datasets`.
+        KeyError: If required columns are missing from the CSV header.
+
+    Returns:
+        dict: A dictionary of tuples with keys:
+            - 'dates' (tuple[str])
+            - 'open_prices' (tuple[float])
+            - 'high_prices' (tuple[float])
+            - 'low_prices' (tuple[float])
+            - 'close_prices' (tuple[float])
+            - 'adj_close_prices' (tuple[float])
+            - 'volumes' (tuple[int])
+    """
 
     # Construct file path and validate existence
     dataset_path = DATASETS_FOLDER + '/' + filename
