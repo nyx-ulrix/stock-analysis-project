@@ -59,5 +59,5 @@ def analyze_daily_returns(stock_info_dict):
     # Identify max and min daily returns
     print(f"Maximum Daily Return: {max(daily_returns):.2f}%")
     print(f"Minimum Daily Return: {min(daily_returns):.2f}%")
-    print(f"First 5 daily returns: {daily_returns[:5]}")
+    print(f"First 5 daily returns: {[f'{x:.2f}%' for x in daily_returns[:5]]}")
     return daily_returns
