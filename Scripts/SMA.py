@@ -1,5 +1,6 @@
 # SMA calculation and visualization (with closing price plotted on a graph)
 import matplotlib.pyplot as plt
+import Daily_returns
 
 
 def analyze_sma(stock_info_dict, sma_period):
@@ -7,12 +8,9 @@ def analyze_sma(stock_info_dict, sma_period):
     dates = stock_info_dict['dates']
     close_prices = stock_info_dict['close_prices']
 
-    # Calculate daily returns as the percentage change in closing price from the previous day
-    daily_returns = []
-    for i in range(1, len(close_prices)):
-        daily_return = (
-            (close_prices[i] - close_prices[i-1]) / close_prices[i-1]) * 100
-        daily_returns.append(daily_return)
+    # calls the daily returns function from the Daily returns script to calculate daily returns as the percentage change in closing price from the previous day
+
+    daily_returns =Daily_returns.daily_retrun_calculator(close_prices)
 
     # Calculate the Simple Moving Average (SMA) over the specified period
     sma_values = []

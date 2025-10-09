@@ -170,7 +170,7 @@ def print_trading_summary(results):
     - Initial and final portfolio values
     - Total profit/loss and return percentage
     - Detailed table of all individual trades
-    
+     
     Arguments
         results (dict): Trading results from calculate_max_profit method.
                        Must contain 'final_portfolio_value', 'initial_capital',
