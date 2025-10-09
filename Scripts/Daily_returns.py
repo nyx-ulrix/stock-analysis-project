@@ -13,24 +13,6 @@ It performs:
 This module is called by main.py when the user selects option 1.
 """
 
-def analyze_daily_returns(stock_info_dict):
-    """
-    Analyze the daily percentage returns of the given stock data.
-
-    Args:
-        stock_info_dict (dict): A dictionary containing stock price data with keys:
-            - 'close_prices' (list[float]): Closing prices for each day.
-
-    Returns:
-        list[float]: A list of calculated daily returns in percentage form.
-    """
-
-    # Extract closing prices from the input dictionary
-    close_prices = stock_info_dict['close_prices']
-
-    # Calculate daily returns (% change)
-# Daily Returns Analysis - Calculate and analyze daily stock returns
-
 def daily_retrun_calculator(close_prices):
     # Calculate daily returns as percentage change
     # Calculate the difference between consecutive elements in the tuple divided by the previous day's close price to get percentage change
@@ -45,6 +27,16 @@ def daily_retrun_calculator(close_prices):
 
 
 def analyze_daily_returns(stock_info_dict):
+    """
+    Analyze the daily percentage returns of the given stock data.
+
+    Args:
+        stock_info_dict (dict): A dictionary containing stock price data with keys:
+            - 'close_prices' (list[float]): Closing prices for each day.
+
+    Returns:
+        list[float]: A list of calculated daily returns in percentage form.
+    """
     # Find all close prices from the current stock data dictionary
     # close_prices = stock_info_dict['close_prices']
 
