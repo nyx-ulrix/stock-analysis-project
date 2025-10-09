@@ -33,5 +33,3 @@ def analyze_sma(stock_info_dict, sma_period):
     plt.legend()
     plt.grid(True)
     plt.show()
-
-
