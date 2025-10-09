@@ -20,9 +20,6 @@ def daily_retrun_calculator(close_prices):
     for i in range(1, len(close_prices)):
         daily_return = ((close_prices[i] - close_prices[i - 1]) / close_prices[i - 1]) * 100
         daily_returns.append(daily_return)
-
-    # Display results summary
-    print("Daily Returns Analysis:")
     return daily_returns
 
 
@@ -43,8 +40,6 @@ def analyze_daily_returns(stock_info_dict):
     daily_returns = daily_retrun_calculator(stock_info_dict['close_prices'])
 
     # Print summary statistics
-    print(f"Daily Returns Analysis:")
-
     # Calculate mean
     mean_return = sum(daily_returns) / len(daily_returns)
     print(f"Mean Daily Return: {mean_return:.2f}%")
