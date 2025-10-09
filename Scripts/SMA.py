@@ -1,6 +1,5 @@
 # SMA calculation and visualization (with closing price plotted on a graph)
 import matplotlib.pyplot as plt
-import Daily_returns
 
 
 def analyze_sma(stock_info_dict, sma_period):
@@ -9,8 +8,6 @@ def analyze_sma(stock_info_dict, sma_period):
     close_prices = stock_info_dict['close_prices']
 
     # calls the daily returns function from the Daily returns script to calculate daily returns as the percentage change in closing price from the previous day
-
-    daily_returns =Daily_returns.daily_retrun_calculator(close_prices)
 
     # Calculate the Simple Moving Average (SMA) over the specified period
     sma_values = []
@@ -37,11 +34,4 @@ def analyze_sma(stock_info_dict, sma_period):
     plt.grid(True)
     plt.show()
 
-    # Print summary statistics for the daily returns (mean, std, min, max, etc.)
-    print("Daily Returns Summary:")
-    print(f"Mean Daily Return: {sum(daily_returns) / len(daily_returns):.2f}%")
-    print(
-        f"Standard Deviation: {(sum([(x - sum(daily_returns)/len(daily_returns))**2 for x in daily_returns]) / len(daily_returns))**0.5:.2f}%")
-    print(f"Maximum Daily Return: {max(daily_returns):.2f}%")
-    print(f"Minimum Daily Return: {min(daily_returns):.2f}%")
-    print(f"Number of trading days: {len(daily_returns)}")
+
