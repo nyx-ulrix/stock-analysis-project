@@ -82,27 +82,26 @@ def up_and_down_trend_cal(close_prices):
 
 
 def plotgraph(dates, trend_list, close_prices):
-    # plot price based on increase or decrease in price
-    # 0 means no change 1 means increase 2 means decrease
-    # gray for no change blue for increase red for decrease
-    # Convert tuples to lists for matplotlib compatibility
+    ''' 
+     plot price based on increase or decrease in price
+     0 means no change 1 means increase 2 means decrease
+     gray for no change blue for increase red for decrease
+     Convert tuples to lists for matplotlib compatibility
+    '''
     dates_list = list(dates)
     close_prices_list = list(close_prices)
 
     for i in range(len(trend_list)):
         if trend_list[i] == 1:
-            plt.plot(dates_list[i-1:i+1], close_prices_list[i -
-                     1:i+1], label='Price', color="blue", linewidth=2)
+            plt.plot(dates_list[i - 1:i + 1], close_prices_list[i - 1:i + 1], label='Price', color="blue", linewidth=2)
         elif trend_list[i] == 2:
-            plt.plot(dates_list[i-1:i+1], close_prices_list[i -
-                     1:i+1], label='Price', color="red", linewidth=2)
+            plt.plot(dates_list[i - 1:i + 1], close_prices_list[i - 1:i + 1], label='Price', color="red", linewidth=2)
         elif trend_list[i] == 0:
-            plt.plot(dates_list[i-1:i+1], close_prices_list[i -
-                     1:i+1], label='Price', color="gray", linewidth=2)
+            plt.plot(dates_list[i - 1:i + 1], close_prices_list[i - 1:i + 1], label='Price', color="gray", linewidth=2)
     # labels the x,y and title of the graph
     plt.xlabel("Dates")
     plt.ylabel("Closing prices")
     plt.title("Up and Down Trend")
 
-    # Shows Graph
+    # Display the graph
     plt.show()

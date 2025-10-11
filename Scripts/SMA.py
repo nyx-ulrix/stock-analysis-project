@@ -3,11 +3,36 @@ import matplotlib.pyplot as plt
 
 
 def analyze_sma(stock_info_dict, sma_period):
+    """
+    Calculates and visualizes the Simple Moving Average (SMA) of a stock's closing prices.
+
+    This function extracts closing prices and dates from a given stock information dictionary,
+    computes the SMA over a user specified time period, and plots both the original closing prices
+    and the SMA on the same graph for visual comparison.
+
+    Args:
+        stock_info_dict (dict): A dictionary containing stock data with the following keys:
+            - 'dates' (list or iterable): List of date values corresponding to price data.
+            - 'close_prices' (list or iterable): List of closing price values.
+        sma_period (int): The number of days over which to calculate the Simple Moving Average.
+
+    Returns:
+        None
+            The function displays a matplotlib plot comparing the closing prices and
+            the computed SMA, but does not return any value.
+
+    Example:
+        >>> stock_data = {
+        ...     'dates': ['2024-01-01', '2024-01-02', '2024-01-03', '2024-01-04'],
+        ...     'close_prices': [100, 105, 102, 108]
+        ... }
+        >>> analyze_sma(stock_data, sma_period=3)
+        # Displays a plot showing the close price and 3-day SMA
+    """
+
     # Extract the dates and closing prices from the current stock data
     dates = stock_info_dict['dates']
     close_prices = stock_info_dict['close_prices']
-
-    # calls the daily returns function from the Daily returns script to calculate daily returns as the percentage change in closing price from the previous day
 
     # Calculate the Simple Moving Average (SMA) over the specified period
     sma_values = []
@@ -18,18 +43,20 @@ def analyze_sma(stock_info_dict, sma_period):
     # Convert tuples to lists for plotting
     dates_list = list(dates)
     close_prices_list = list(close_prices)
-
+    
     # Plot both the closing prices and the SMA on the same graph for comparison
     plt.figure(figsize=(12, 6))
     plt.plot(dates_list, close_prices_list, label='Close Price', color='blue')
 
     # Plot SMA (only for valid SMA periods)
     sma_dates = dates_list[sma_period - 1:]
-    plt.plot(sma_dates, sma_values,
-             label=f'{sma_period}-Day SMA', color='orange')
+    plt.plot(sma_dates, sma_values, label=f'{sma_period}-Day SMA', color='orange')
+    
+    # labels the title of the graph, x, and y axes and adds a legend
     plt.title('Close Price and Simple Moving Average')
     plt.xlabel('Date')
     plt.ylabel('Price')
     plt.legend()
-    plt.grid(True)
+
+    # Display the graph
     plt.show()
