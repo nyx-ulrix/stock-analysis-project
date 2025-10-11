@@ -44,14 +44,16 @@ def analyze_sma(stock_info_dict, sma_period):
     dates_list = list(dates)
     close_prices_list = list(close_prices)
     
-    # Plot both the closing prices and the SMA on the same graph for comparison
+    # Sets Plot Size
     plt.figure(figsize=(12, 6))
-    plt.plot(dates_list, close_prices_list, label='Close Price', color='blue')
+
+    # Plot the closing prices graph
+    plt.plot(dates_list, close_prices_list, label='Close Price', color='blue', linewidth = 2)
 
     # Plot SMA graph (only for valid SMA periods)
     sma_dates = dates_list[sma_period - 1:]
-    plt.plot(sma_dates, sma_values, label=f'{sma_period}-Day SMA', color='orange')
-    
+    plt.plot(sma_dates, sma_values, label=f'{sma_period}-Day SMA', color='orange', linewidth = 2)
+
     # labels the title of the graph, x, and y axes and adds a legend
     plt.title('Close Price and Simple Moving Average')
     plt.xlabel('Date')

@@ -146,11 +146,11 @@ def plotgraph(dates, trend_list, close_prices):
     #Plots from index to index in accordance to Up,Down and No Trend
     for i in range(len(trend_list)):
         if trend_list[i] == 1:
-            plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='Upward Trend', color="blue", linewidth=2)
+            plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='Upward Trend', color="blue", linewidth = 2)
         elif trend_list[i] == 2:
-            plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='Downward Trend', color="red", linewidth=2)
+            plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='Downward Trend', color="red", linewidth = 2)
         elif trend_list[i] == 0:
-            plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='No Change', color="grey", linewidth=2)
+            plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='No Change', color="grey", linewidth = 2)
 
     # Sets the day interval to 5
     plt.xticks(np.arange(start_x, end_x, np.timedelta64(5, 'D')))
