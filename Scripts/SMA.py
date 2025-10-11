@@ -27,7 +27,7 @@ def analyze_sma(stock_info_dict, sma_period):
         ...     'close_prices': [100, 105, 102, 108]
         ... }
         >>> analyze_sma(stock_data, sma_period=3)
-        # Displays a plot showing the close price and 3-day SMA
+        # Displays a plot showing the close price and 5-day SMA
     """
 
     # Extract the dates and closing prices from the current stock data
@@ -48,7 +48,7 @@ def analyze_sma(stock_info_dict, sma_period):
     plt.figure(figsize=(12, 6))
     plt.plot(dates_list, close_prices_list, label='Close Price', color='blue')
 
-    # Plot SMA (only for valid SMA periods)
+    # Plot SMA graph (only for valid SMA periods)
     sma_dates = dates_list[sma_period - 1:]
     plt.plot(sma_dates, sma_values, label=f'{sma_period}-Day SMA', color='orange')
     
