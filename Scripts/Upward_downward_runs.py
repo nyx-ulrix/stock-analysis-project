@@ -154,7 +154,7 @@ def plotgraph(dates, trend_list, close_prices):
     # labels the x,y and title of the graph
     plt.xlabel("Dates")
     plt.ylabel("Closing Prices")
-    plt.legend(['Upward Trend', 'Downward Trend'])
+    plt.legend(['Downward Trend', 'Upward Trend'])
     plt.title("Up and Down Trend")
 
     # Display the graph
