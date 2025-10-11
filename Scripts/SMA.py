@@ -1,15 +1,23 @@
+"""
+Simple Moving Average (SMA) Analysis Module
+
+This module calculates and visualizes the Simple Moving Average (SMA)
+of a stock's closing price over a user-defined period.
+
+It performs:
+- SMA calculation for a given window size
+- Comparison of SMA against actual closing prices
+- Plotting of both datasets on a single chart for analysis
+- Summary output of the first few SMA values
+
+This module is called by main.py when the user selects option 2.
+"""
 # SMA calculation and visualization (with closing price plotted on a graph)
 import matplotlib.pyplot as plt
 
 
 def analyze_sma(stock_info_dict, sma_period):
     """
-    Calculates and visualizes the Simple Moving Average (SMA) of a stock's closing prices.
-
-    This function extracts closing prices and dates from a given stock information dictionary,
-    computes the SMA over a user specified time period, and plots both the original closing prices
-    and the SMA on the same graph for visual comparison.
-
     Args:
         stock_info_dict (dict): A dictionary containing stock data with the following keys:
             - 'dates' (list or iterable): List of date values corresponding to price data.
@@ -62,3 +70,7 @@ def analyze_sma(stock_info_dict, sma_period):
 
     # Display the graph
     plt.show()
+
+    # Summary output
+    print(f"\nSMA({sma_period}) calculated successfully.")
+    print(f"First 5 SMA values: {[f'{v:.2f}' for v in sma_values[:5]]}")
