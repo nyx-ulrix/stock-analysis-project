@@ -140,6 +140,9 @@ def plotgraph(dates, trend_list, close_prices):
     start_x= dates_list[0]
     end_x= dates_list[-1]
 
+    # Sets Plot Size
+    plt.figure(figsize=(12, 6))
+
     #Plots from index to index in accordance to Up,Down and No Trend
     for i in range(len(trend_list)):
         if trend_list[i] == 1:
@@ -151,6 +154,7 @@ def plotgraph(dates, trend_list, close_prices):
 
     # Sets the day interval to 5
     plt.xticks(np.arange(start_x, end_x, np.timedelta64(5, 'D')))
+
     # labels the x,y and title of the graph
     plt.xlabel("Dates")
     plt.ylabel("Closing Prices")
