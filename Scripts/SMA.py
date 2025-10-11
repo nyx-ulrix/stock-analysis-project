@@ -48,7 +48,7 @@ def analyze_sma(stock_info_dict, sma_period):
         sma_value = sum(close_prices[i - sma_period + 1:i + 1]) / sma_period
         sma_values.append(sma_value)
 
-    # Convert tuples to lists for plotting
+    # Convert tuples to lists for matplotlib compatibility
     dates_list = list(dates)
     close_prices_list = list(close_prices)
     
@@ -58,7 +58,7 @@ def analyze_sma(stock_info_dict, sma_period):
     # Plot the closing prices graph
     plt.plot(dates_list, close_prices_list, label='Close Price', color='blue', linewidth = 2)
 
-    # Plot SMA graph (only for valid SMA periods)
+    # Plot SMA graph
     sma_dates = dates_list[sma_period - 1:]
     plt.plot(sma_dates, sma_values, label=f'{sma_period}-Day SMA', color='orange', linewidth = 2)
 

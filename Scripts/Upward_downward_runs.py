@@ -130,7 +130,7 @@ def plotgraph(dates, trend_list, close_prices):
             The function displays a matplotlib plot of up and downward trends and not return any value.
     """
 
-    #Convert tuples to lists for matplotlib compatibility
+    # Convert tuples to lists for matplotlib compatibility
     dates_list = list(dates)
     close_prices_list = list(close_prices)
 
@@ -143,7 +143,7 @@ def plotgraph(dates, trend_list, close_prices):
     # Sets Plot Size
     plt.figure(figsize=(12, 6))
 
-    #Plots from index to index in accordance to Up,Down and No Trend
+    # Plots from index to index in accordance to Up,Down and No Trend
     for i in range(len(trend_list)):
         if trend_list[i] == 1:
             plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='Upward Trend', color="blue", linewidth = 2)
