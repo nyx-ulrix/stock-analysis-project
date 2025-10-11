@@ -149,8 +149,9 @@ def plotgraph(dates, trend_list, close_prices):
         elif trend_list[i] == 0:
             plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='No Change', color="grey", linewidth=2)
 
-    # labels the x,y and title of the graph
+    # Sets the day interval to 5
     plt.xticks(np.arange(start_x, end_x, np.timedelta64(5, 'D')))
+    # labels the x,y and title of the graph
     plt.xlabel("Dates")
     plt.ylabel("Closing Prices")
     plt.legend(['Upward Trend', 'Downward Trend'])
