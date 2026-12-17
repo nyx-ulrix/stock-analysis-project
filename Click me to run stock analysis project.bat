@@ -1,11 +1,5 @@
 @echo off
-echo Checking NumPy...
-pip install numpy
-echo NumPy installation complete.
-echo Checking Matplotlib...
-python -m pip install -U pip
-python -m pip install -U matplotlib
-echo Matplotlib installation complete.
-cd scripts
-python main.py
+echo Installing requirements (matplotlib)...
+python -m pip install -q -r "%~dp0requirements.txt"
+python "%~dp0Scripts\main.py"
 pause

@@ -13,7 +13,7 @@ import csv
 import os
 
 # used to define the file path for where the datasets are stored
-DATASETS_FOLDER = '../Datasets'
+DATASETS_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Datasets')
 
 # Configuration constants
 REQUIRED_COLUMNS = ['Date', 'Open', 'High','Low', 'Close', 'Adj Close', 'Volume']
@@ -44,7 +44,7 @@ def get_data_tuples(filename):
     """
 
     # Construct file path and validate existence
-    dataset_path = DATASETS_FOLDER + '/' + filename
+    dataset_path = os.path.join(DATASETS_FOLDER, filename)
     # os.path.exists checks if there is such a path in the code just in case
     if not os.path.exists(dataset_path):
         raise FileNotFoundError(

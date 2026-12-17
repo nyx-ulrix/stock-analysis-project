@@ -10,9 +10,8 @@ FUNCTIONS
     plotgraph
 
 """
-from Data_breakdown import get_data_tuples
 import matplotlib.pyplot as plt
-import numpy as np
+from matplotlib.lines import Line2D
 import datetime
 
 def up_and_down_trend_cal(close_prices):
@@ -60,12 +59,12 @@ def up_and_down_trend_cal(close_prices):
         match current_value:
 
             # checking if streak is lost or last in the list
-            case current_value if (current_value < next_value and prev_trend == 2) or i==(len(close_prices)-1):
+            case current_value if (current_value < next_value and prev_trend == 2):
                 trend_list.append(1)
                 prev_trend = 1
                 con_streak_down.append(streak_count)
                 streak_count = 1
-            case current_value if (current_value > next_value and prev_trend == 1) or i==(len(close_prices)-1):
+            case current_value if (current_value > next_value and prev_trend == 1):
                 trend_list.append(2)
                 prev_trend = 2
                 con_streak_up.append(streak_count)
@@ -83,6 +82,7 @@ def up_and_down_trend_cal(close_prices):
                 con_streak_down.append(streak_count)
                 streak_count = 0
             case current_value if (current_value == next_value and prev_trend == 0):
+                trend_list.append(0)
                 prev_trend = 0
 
             # Compares next and current value
@@ -95,6 +95,11 @@ def up_and_down_trend_cal(close_prices):
                 prev_trend = 2
                 streak_count += 1
   
+    if prev_trend == 1:
+        con_streak_up.append(streak_count)
+    elif prev_trend == 2:
+        con_streak_down.append(streak_count)
+
     #Checks if either streak list is empty and assign a 0 if it is
     if con_streak_up:
         longest_upward_streak = max(con_streak_up)
@@ -135,10 +140,7 @@ def plotgraph(dates, trend_list, close_prices):
     close_prices_list = list(close_prices)
 
     # Split and turn dates information into datatime data type and grab the first and last dates to be used later in to configure date intervals
-    dates1 = [str(x).split("-") for x in dates]
-    dates_list = [datetime.datetime(int(x[0]),int(x[1]),int(x[2])) for x in dates1]
-    start_x= dates_list[0]
-    end_x= dates_list[-1]
+    dates_list = [datetime.date.fromisoformat(d) for d in dates]
 
     # Sets Plot Size
     plt.figure(figsize=(12, 6))
@@ -152,13 +154,12 @@ def plotgraph(dates, trend_list, close_prices):
         elif trend_list[i] == 0:
             plt.plot(dates_list[i:i+2], close_prices_list[i:i+2], label='No Change', color="grey", linewidth = 2)
 
-    # Sets the day interval to 5
-    plt.xticks(np.arange(start_x, end_x, np.timedelta64(5, 'D')))
-
     # labels the x,y and title of the graph
     plt.xlabel("Dates")
     plt.ylabel("Closing Prices")
-    plt.legend(['Downward Trend', 'Upward Trend'])
+    plt.legend(handles=[Line2D([], [], color='blue', label='Upward Trend'),
+                        Line2D([], [], color='red', label='Downward Trend'),
+                        Line2D([], [], color='grey', label='No Change')])
     plt.title("Up and Down Trend")
 
     # Display the graph

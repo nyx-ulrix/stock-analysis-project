@@ -20,7 +20,6 @@ Requirements:
 
 """
 
-import numpy as np
 
 class StockTradingAlgorithm:
     """
@@ -30,12 +29,12 @@ class StockTradingAlgorithm:
     that attempts to maximize profits by identifying and trading on price trends.
     
     Attributes:
-        init_capital (float32): Initial capital for trading (default: 1000.0)
-        avail_fund (float32): Current available cash for trading
-        portfolio_value (float32): Total current portfolio value
+        init_capital (float): Initial capital for trading (default: 1000.0)
+        avail_fund (float): Current available cash for trading
+        portfolio_value (float): Total current portfolio value
         trades (list): List of completed trade dictionaries
         current_shares (int): Number of shares currently held
-        current_investment (float32): Amount invested in current position
+        current_investment (float): Amount invested in current position
     """
 
     def __init__(self, init_capital=1000):
@@ -46,15 +45,15 @@ class StockTradingAlgorithm:
             init_capital (int or float): Initial capital amount (default: 1000)
         """
         # sets the funds taht is available that is  available
-        self.init_capital = np.float32(init_capital)
-        self.avail_fund = np.float32(init_capital)
+        self.init_capital = float(init_capital)
+        self.avail_fund = float(init_capital)
         # set portfolio value to the initial point
-        self.portfolio_value = np.float32(init_capital)
+        self.portfolio_value = float(init_capital)
         # list to store the trade info
         self.trades = []
         # to store the shares and investment amounts
         self.current_shares = 0
-        self.current_investment = np.float32(0.0)
+        self.current_investment = float(0.0)
 
     def calculate_max_profit(self, stock_data, dates=None):
         """
@@ -88,7 +87,7 @@ class StockTradingAlgorithm:
         # Reset state
         self.trades = []
         self.current_shares = 0
-        self.current_investment = np.float32(0.0)
+        self.current_investment = float(0.0)
         self.avail_fund = self.init_capital
         self.portfolio_value = self.init_capital
 
@@ -110,7 +109,7 @@ class StockTradingAlgorithm:
 
             if max_shares_affordable > 0:
                 # Buy shares with available cash
-                buy_cost = np.float32(max_shares_affordable * buy_price)
+                buy_cost = float(max_shares_affordable * buy_price)
 
                 # Update holdings
                 self.current_shares = max_shares_affordable
@@ -127,10 +126,10 @@ class StockTradingAlgorithm:
                 sell_price = stock_data['high_prices'][j]
 
                 # Calculate profit for this transaction
-                profit = np.float32(max_shares_affordable * (sell_price - buy_price))
+                profit = float(max_shares_affordable * (sell_price - buy_price))
 
                 # Calculate portfolio value after this trade
-                self.avail_fund += np.float32(max_shares_affordable * sell_price)
+                self.avail_fund += float(max_shares_affordable * sell_price)
                 self.portfolio_value = self.avail_fund
 
                 # Record the trade
@@ -139,8 +138,8 @@ class StockTradingAlgorithm:
                     'sell_day': sell_day,
                     'buy_date': dates[buy_day],
                     'sell_date': dates[sell_day],
-                    'buy_price': np.float32(buy_price),
-                    'sell_price': np.float32(sell_price),
+                    'buy_price': float(buy_price),
+                    'sell_price': float(sell_price),
                     'shares': max_shares_affordable,
                     'profit': profit,
                     'portfolio_value': self.portfolio_value,
@@ -149,7 +148,7 @@ class StockTradingAlgorithm:
 
                 # Reset for next trade
                 self.current_shares = 0
-                self.current_investment = np.float32(0.0)
+                self.current_investment = float(0.0)
 
                 i = j + 1
             else:
@@ -225,7 +224,7 @@ def run_trading_algorithm(stock_info_dict):
     dates = stock_info_dict['dates']
 
     # Create trading algorithm instance
-    algorithm = StockTradingAlgorithm(init_capital=np.float32(1000))
+    algorithm = StockTradingAlgorithm(init_capital=float(1000))
 
     # stores the output from the calculate_max_profit code into a dictionary
     # Pass the entire stock_info_dict which contains all OHLC data

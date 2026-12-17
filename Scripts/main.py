@@ -15,7 +15,7 @@ What it does:
 """
 
 import os
-from Data_breakdown import get_data_tuples
+from Data_breakdown import get_data_tuples, DATASETS_FOLDER
 import Buy_Sell_Algorithmn
 import Daily_returns
 import SMA
@@ -28,8 +28,8 @@ def get_available_csv_files():
         list[str]: Filenames (no paths) for CSVs discovered. Empty if folder is missing.
     """
     try:
-        csv_files = [f for f in os.listdir(
-            '../Datasets') if f.endswith('.csv')]
+        csv_files = sorted(f for f in os.listdir(
+            DATASETS_FOLDER) if f.endswith('.csv'))
         return csv_files
     except FileNotFoundError:
         return []
@@ -78,7 +78,7 @@ def display_analysis_menu():
             if 1 <= choice <= 4:
                 return choice
             else:
-                print("invalid input lease enter a number between 1 and 4")
+                print("invalid input please enter a number between 1 and 4")
         except ValueError:
             print("invalid input")
 

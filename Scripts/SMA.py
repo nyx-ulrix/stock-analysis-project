@@ -13,6 +13,7 @@ It performs:
 This module is called by main.py when the user selects option 2.
 """
 # SMA calculation and visualization (with closing price plotted on a graph)
+import datetime
 import matplotlib.pyplot as plt
 
 
@@ -42,6 +43,10 @@ def analyze_sma(stock_info_dict, sma_period):
     dates = stock_info_dict['dates']
     close_prices = stock_info_dict['close_prices']
 
+    if sma_period > len(close_prices):
+        print(f"SMA period {sma_period} is longer than the dataset ({len(close_prices)} days).")
+        return
+
     # Calculate the Simple Moving Average (SMA) over the specified period
     sma_values = []
     for i in range(sma_period - 1, len(close_prices)):
@@ -49,7 +54,7 @@ def analyze_sma(stock_info_dict, sma_period):
         sma_values.append(sma_value)
 
     # Convert tuples to lists for matplotlib compatibility
-    dates_list = list(dates)
+    dates_list = [datetime.date.fromisoformat(d) for d in dates]
     close_prices_list = list(close_prices)
     
     # Sets Plot Size
